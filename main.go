@@ -27,7 +27,7 @@ func main() {
 			p = "/index.html"
 		}
 		switch p {
-		case "/index.html", "/game.js", "/style.css", "/private.js", "/assets/home-art.webp", "/assets/home-leaves.webp":
+		case "/index.html", "/game.js", "/style.css", "/private.js", "/assets/home-art.webp", "/assets/home-leaves.webp", "/assets/world-tree.webp", "/assets/hero.webp", "/assets/hero-portrait.webp", "/assets/forest-clearing.webp", "/assets/victory.webp":
 			http.ServeFileFS(w, r, assets, p[1:])
 		default:
 			http.NotFound(w, r)

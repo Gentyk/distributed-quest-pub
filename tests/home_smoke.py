@@ -5,7 +5,7 @@ p=Path(__file__).resolve().parents[1]; out=Path(os.environ.get('DQ_SCREENSHOTS',
 h=(p/'index.html').read_text();css=(p/'style.css').read_text();js=(p/'game.js').read_text();private=(p/'private.js').read_text()
 for f in (p/'assets').glob('*.webp'):
  u='data:image/webp;base64,'+base64.b64encode(f.read_bytes()).decode();css=css.replace('assets/'+f.name,u);js=js.replace('assets/'+f.name,u)
-h=h.replace('<link rel="stylesheet" href="style.css?v=5">','<style>'+css+'</style>').replace('<script src="https://telegram.org/js/telegram-web-app.js"></script>','<script>Object.defineProperty(window,"localStorage",{value:(()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};})()});</script>').replace('<script defer src="game.js?v=5"></script>','').replace('<script defer src="private.js"></script>','').replace('</body>','<script>'+js+'</script><script>'+private+'</script></body>')
+h=h.replace('<link rel="stylesheet" href="style.css?v=6">','<style>'+css+'</style>').replace('<script src="https://telegram.org/js/telegram-web-app.js"></script>','<script>Object.defineProperty(window,"localStorage",{value:(()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};})()});</script>').replace('<script defer src="game.js?v=6"></script>','').replace('<script defer src="private.js"></script>','').replace('</body>','<script>'+js+'</script><script>'+private+'</script></body>')
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
  for w,height in [(320,568),(375,667),(390,750),(430,844),(768,844)]:
