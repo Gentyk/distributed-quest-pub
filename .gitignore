@@ -1,0 +1,8 @@
+Distributed_Quest_Private_*.json
+*.private.json
+*.docx
+*.pdf
+*.zip
+stage*-transfer.html
+/quest-beta
+/distributed-quest
