@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-//go:embed index.html *.js style.css
+//go:embed index.html *.js style.css assets/*.webp
 var assets embed.FS
 
 func main() {
@@ -27,7 +27,7 @@ func main() {
 			p = "/index.html"
 		}
 		switch p {
-		case "/index.html", "/game.js", "/style.css", "/private.js":
+		case "/index.html", "/game.js", "/style.css", "/private.js", "/assets/home-art.webp", "/assets/home-leaves.webp":
 			http.ServeFileFS(w, r, assets, p[1:])
 		default:
 			http.NotFound(w, r)
